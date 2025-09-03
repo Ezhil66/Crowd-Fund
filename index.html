@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Crowdfundr — Build What Matters</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <img class="brand-icon" src="images/download.png" alt="Logo"/>
+      <span class="brand">💰Crowdfund</span>
+    </div>
+    <div class="nav-center">
+      <a href="#home">Home</a>
+      <a href="#projects">Projects</a>
+      <a href="#create">Create</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="nav-right">
+      <input id="searchInput" type="search" placeholder="Search projects…" />
+      <button id="newProjectBtn" class="btn primary">+ New Project</button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header id="home" class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1>Fund ideas. Fuel futures.</h1>
+      <p>Launch projects, set goals, receive contributions, and keep your backers updated — all in one place.</p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn ghost">Explore Projects</a>
+        <button id="createFromHero" class="btn accent">Create a Project</button>
+      </div>
+      <div class="hero-stats">
+        <div><strong id="statProjects">0</strong><span>Projects</span></div>
+        <div><strong id="statBackers">0</strong><span>Backers</span></div>
+        <div><strong id="statRaised">$0</strong><span>Raised</span></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Projects Section -->
+  <section id="projects" class="section">
+    <div class="section-head">
+      <h2>Live Projects</h2>
+      <div class="section-actions">
+        <select id="sortSelect" class="select">
+          <option value="recent">Sort: Most Recent</option>
+          <option value="goal">Sort: Goal (Low → High)</option>
+          <option value="progress">Sort: Progress (High → Low)</option>
+        </select>
+      </div>
+    </div>
+    <div id="projectGrid" class="grid"></div>
+    <p class="muted center" id="emptyState" style="display:none;">No projects yet. Be the first to launch one!</p>
+  </section>
+
+  <dialog id="createModal" class="modal">
+    <form id="createForm" method="dialog" class="card form">
+      <div class="form-head">
+        <h3>Create a Project</h3>
+        <button class="icon-btn" type="button" id="closeCreate" aria-label="Close">✕</button>
+      </div>
+      <label>Project Title
+        <input required name="title" placeholder="Eco-friendly phone case"/>
+      </label>
+      <label>Short Description
+        <textarea required name="desc" rows="3" placeholder="What are you building and why it matters?"></textarea>
+      </label>
+      <label>Goal Amount (USD)
+        <input required min="1" type="number" name="goal" placeholder="5000"/>
+      </label>
+      <label>Cover Image URL (optional)
+        <input name="image" placeholder="https://images.unsplash.com/photo-..."/>
+      </label>
+      <div class="row">
+        <label class="grow">Category
+          <select name="category">
+            <option>Technology</option>
+            <option>Art</option>
+            <option>Games</option>
+            <option>Film</option>
+            <option>Education</option>
+            <option>Health</option>
+          </select>
+        </label>
+        <label>End Date
+          <input required type="date" name="deadline"/>
+        </label>
+      </div>
+      <button class="btn primary" type="submit">Launch Project</button>
+      <p class="muted">Payments are simulated in this demo (no real charges).</p>
+    </form>
+  </dialog>
+
+
+  <dialog id="projectModal" class="modal">
+    <div class="project-detail">
+      <div class="detail-media">
+        <img id="detailImg" alt="Project cover"/>
+      </div>
+      <div class="detail-main">
+        <div class="detail-head">
+          <h3 id="detailTitle"></h3>
+          <button class="icon-btn" type="button" id="closeProject" aria-label="Close">✕</button>
+        </div>
+        <p id="detailDesc" class="detail-desc"></p>
+        <div class="badges">
+          <span class="badge" id="detailCategory"></span>
+          <span class="badge" id="detailDeadline"></span>
+        </div>
+        <div class="progress">
+          <div id="detailBar" class="bar"></div>
+        </div>
+        <div class="nums">
+          <div><strong id="detailRaised">$0</strong><span>Raised</span></div>
+          <div><strong id="detailGoal">$0</strong><span>Goal</span></div>
+          <div><strong id="detailBackers">0</strong><span>Backers</span></div>
+        </div>
+
+        <div class="contribute card">
+          <h4>Contribute</h4>
+          <form id="payForm">
+            <input type="number" min="1" id="payAmount" placeholder="Amount (USD)"/>
+            <button class="btn accent" type="submit">Contribute</button>
+          </form>
+          <p class="muted small">Demo payment: we’ll “process” and add your contribution.</p>
+        </div>
+
+        <div class="updates card">
+          <h4>Updates</h4>
+          <ul id="updateList" class="updates-list"></ul>
+          <form id="updateForm" class="row">
+            <input id="updateInput" placeholder="Share a new update with backers…"/>
+            <button class="btn small" type="submit">Post</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+
+  <section id="faq" class="section narrow">
+    <h2>How does it work?</h2>
+    <details>
+      <summary>Create a project</summary>
+      <p>Use the “+ New Project” button, set a goal & deadline, and add a description and cover image.</p>
+    </details>
+    <details>
+      <summary>Receive contributions</summary>
+      <p>Supporters can contribute any amount. In this demo, payments are simulated locally.</p>
+    </details>
+    <details>
+      <summary>Post updates</summary>
+      <p>Keep backers informed from the project page with updates and progress.</p>
+    </details>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <img class="footer-img" src="https://images.unsplash.com/photo-1529101091764-c3526daf38fe?q=80&w=1200&auto=format&fit=crop" alt="Footer image"/>
+    <div class="footer-content">
+      <div>
+        <h3>Crowdfundr</h3>
+        <p>Open platform for bold ideas. Built as a front-end demo with HTML, CSS & JS.</p>
+      </div>
+      <div>
+        <h4>Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#create">Create</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>hello@crowdfundr.example</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © <span id="year"></span> Crowdfund. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
